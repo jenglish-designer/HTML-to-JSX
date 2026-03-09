@@ -59,7 +59,7 @@
                 includesText: 'Includes:',
                 features: ['No credit card required', 'Limited Agent requests', 'Limited Tab completions'],
                 buttonText: 'Download',
-                buttonVariant: 'secondary',
+                buttonVariant: 'primary',
             };
             const proPlan = {
                 title: 'Pro',
@@ -74,7 +74,27 @@
                 buttonText: 'Get Pro',
                 buttonVariant: 'primary',
             };
-
+            const premiumPlan = {
+                title: 'Pro+',
+                price: '$60/mo.',
+                includesText: 'Everything in Pro, plus:',
+                features: [
+                    '3x usage on all OpenAI, Claude, Gemini models support',
+                ],
+                buttonText: 'Get Pro+',
+                buttonVariant: 'secondary',
+            };
+            const organizationPlan = {
+                title: 'Ultra',
+                price: '$200/mo.',
+                includesText: 'Everything in Pro+, plus:',
+                features: [
+                    '20x usage on all OpenAI, Claude, Gemini models support',
+                    'Priority access to new features analytics',
+                ],
+                buttonText: 'Get Ultra',
+                buttonVariant: 'outline',
+            };
             return (
                 // <> is a React Fragment - it groups elements without adding extra HTML divs
                 <>
@@ -84,6 +104,8 @@
                         {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
+                        <PricingCard {...premiumPlan} />
+                        <PricingCard {...organizationPlan} />
                     </div>
                 </>
             );

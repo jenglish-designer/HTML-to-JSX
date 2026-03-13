@@ -58,12 +58,14 @@
         // PRICING CARD COMPONENT
         // - Represents a single card (title, price, list of features, and a button)
         // - The actual text content is passed in as props so the layout stays consistent
-        function PricingCard({ title, price, includesText, features, buttonText, buttonVariant }) {
+        function PricingCard({ title, price, pricePeriod, includesText, features, buttonText, buttonVariant }) {
             return (
                 <div className="card">
                     {/* Card heading and price section */}
                     <h1 className="card-title">{title}</h1>
-                    <p className="card-price">{price}</p>
+                    <p className="card-price">
+                        <span className="card-price-amount">{price}</span>
+                        <span className="card-price-period">{pricePeriod}</span></p>
                     <div className="card-content">
                         <p className="includes-text">{includesText}</p>
 
@@ -90,6 +92,7 @@
             const hobbyPlan = {
                 title: 'Hobby',
                 price: 'Free',
+                pricePeriod: null,
                 includesText: 'Includes:',
                 features: ['No credit card required', 'Limited Agent requests', 'Limited Tab completions'],
                 buttonText: 'Download',
@@ -97,7 +100,8 @@
             };
             const proPlan = {
                 title: 'Pro',
-                price: '$20/mo.',
+                price: '$20',
+                pricePeriod: '/mo.',
                 includesText: 'Everything in Hobby, plus:',
                 features: [
                     'Extended limits on Agent',
@@ -110,7 +114,8 @@
             };
             const premiumPlan = {
                 title: 'Pro+',
-                price: '$60/mo.',
+                price: '$60',
+                pricePeriod: '/mo.',
                 includesText: 'Everything in Pro, plus:',
                 features: [
                     '3x usage on all OpenAI, Claude, Gemini models support',
@@ -120,14 +125,15 @@
             };
             const organizationPlan = {
                 title: 'Ultra',
-                price: '$200/mo.',
+                price: '$200',
+                pricePeriod: '/mo.',
                 includesText: 'Everything in Pro+, plus:',
                 features: [
                     '20x usage on all OpenAI, Claude, Gemini models support',
                     'Priority access to new features analytics',
                 ],
                 buttonText: 'Get Ultra',
-                buttonVariant: 'outline',
+                buttonVariant: 'tertiary',
             };
             return (
                 // PAGE SHELL

@@ -123,31 +123,47 @@ body {
 }
 
 .download-button.primary:hover {
-    background-color: #e6e5e0;
+    background-color: #d8d7d3;
 }
 
 .download-button.primary:active {
-    background-color: #e6e5e0;
+    background-color: #d8d7d3;
 }
 
 .download-button.secondary {
-    background-color: #26251e    ;
-    border: 1px solid #26251e
-    ;
+    background-color: #26251e;
+    border: 1px solid #26251e;
     color: #ffffff;
 }
 
 .download-button.secondary:hover {
-    background-color: #e6e5e0;
+    background-color: #090909;
+    border: 1px solid #090909;
+    color: #ffffff;
 }
-.download-button.outline {
+
+.download-button.secondary:active {
+    background-color: #090909;
+    border: 1px solid #090909;
+    color: #ffffff;
+}
+
+.download-button.tertiary {
     background-color: #f54e00;
     border: 2px solid #f54e00;
     color: #ffffff;
 }
 
-.download-button.outline:hover {
-    background-color: #e6e5e0;
+.download-button.tertiary:hover {
+    background-color: #ce4100;
+    border: 2px solid #ce4100;
+    color: #ffffff;
+}
+
+.download-button.tertiary:active {
+    background-color: #ce4100;
+    border: 2px solid #ce4100;
+    color: #ffffff;
 }
 
 .page-label {

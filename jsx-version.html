@@ -1,42 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!--
+      PAGE METADATA
+      - Sets character encoding and viewport so the layout looks correct on all devices
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+      PAGE TITLE
+      - Shown in the browser tab and used for bookmarking
+    -->
     <title>Pricing Plans — JSX version</title>
+
+    <!--
+      GLOBAL STYLES
+      - All visual styling for this demo lives in styles.css
+      - Designers can safely adjust colors, spacing, and typography there
+    -->
     <link rel="stylesheet" href="styles.css">
+
+    <!--
+      REACT + BABEL (FOR THE DEMO)
+      - These scripts load React and a small compiler (Babel)
+      - This lets us write JSX directly in the browser without a build step
+      - In production projects you would normally bundle this instead
+    -->
     <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
 </head>
 <body>
+    <!--
+      ROOT MOUNT POINT
+      - React will render the entire pricing UI inside this single div
+      - There is no static HTML markup for the cards; they are generated via components below
+    -->
     <div id="root"></div>
+
+    <!--
+      INLINE JSX SCRIPT
+      - Everything inside this script tag defines our React components
+      - Designers mainly care about structure (what renders) rather than JavaScript details
+    -->
     <script type="text/babel" data-type="module">
-        // Components can be used INSIDE other components — this is called "composition"
-        // This Button component is small, but it keeps button styling/logic in one place
-        // "variant" defaults to "secondary" if not provided — this is called a default parameter
+        // BUTTON COMPONENT
+        // - Reusable button used at the bottom of each pricing card
+        // - "variant" switches between primary / secondary / outline visual styles
         function Button({ label, variant = "secondary" }) {
             return (
-                // Template literal (``) lets us build a className string with the variant value
+                // The className combines the base button style + the chosen variant
                 <button className={`download-button ${variant}`}>{label}</button>
             );
         }
 
-        // Same card UI, written as a JSX component (HTML-like syntax inside JavaScript)
-        // This component is reusable - we can create multiple cards by passing different data
+        // PRICING CARD COMPONENT
+        // - Represents a single card (title, price, list of features, and a button)
+        // - The actual text content is passed in as props so the layout stays consistent
         function PricingCard({ title, price, includesText, features, buttonText, buttonVariant }) {
             return (
-                // JSX uses "className" instead of "class" because "class" is a reserved word in JavaScript
                 <div className="card">
-                    {/* Curly braces { } let you insert JavaScript expressions into JSX */}
+                    {/* Card heading and price section */}
                     <h1 className="card-title">{title}</h1>
                     <p className="card-price">{price}</p>
                     <div className="card-content">
                         <p className="includes-text">{includesText}</p>
+
+                        {/* Feature list with ticks on the left and text on the right */}
                         <ul className="features-list">
-                            {/* .map() loops through the features array and creates a <li> for each item */}
                             {features.map((feature, i) => (
-                                // "key" helps React track which items changed - using index (i) is OK for static lists
                                 <li key={i}>
                                     <span className="checkmark">✓</span>
                                     {feature}
@@ -44,15 +77,16 @@
                             ))}
                         </ul>
                     </div>
-                    {/* Using our Button component instead of a raw <button> element */}
+                    {/* CTA button for this specific plan */}
                     <Button label={buttonText} variant={buttonVariant} />
                 </div>
             );
         }
 
         function App() {
-            // In JSX, we separate DATA from PRESENTATION
-            // These objects hold all the content for each pricing card
+            // PLAN DATA
+            // - Each object below holds the content for one card
+            // - Designers can change copy here without touching the visual layout code
             const hobbyPlan = {
                 title: 'Hobby',
                 price: 'Free',
@@ -96,12 +130,16 @@
                 buttonVariant: 'outline',
             };
             return (
-                // <> is a React Fragment - it groups elements without adding extra HTML divs
+                // PAGE SHELL
+                // - React Fragment <> wraps the label and the row of cards
+                // - It avoids adding an extra wrapper div to the HTML
                 <>
+                    {/* Fixed label at the top to indicate this is the JSX version of the UI */}
                     <p className="page-label"><strong>JSX version</strong> — same UI, built with components</p>
+
+                    {/* Horizontal row that holds all pricing cards side by side */}
                     <div className="cards-container">
-                        {/* The spread operator {...hobbyPlan} passes all object properties as individual props */}
-                        {/* This is the same as writing: title="Hobby" price="Free" includesText="Includes:" etc. */}
+                        {/* Spread operator {...hobbyPlan} passes all plan data into the card in one go */}
                         <PricingCard {...hobbyPlan} />
                         <PricingCard {...proPlan} />
                         <PricingCard {...premiumPlan} />
@@ -111,7 +149,8 @@
             );
         }
 
-        // This tells React to render our App component into the <div id="root"> element
+        // RENDER ENTRY POINT
+        // - Connects the App component to the #root element defined above
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
